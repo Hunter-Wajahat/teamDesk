@@ -1,0 +1,48 @@
+import employee from "../model/employeeSchema.js";
+import encoded_jwt from "../modules/jwt_encoded.js";
+async function employeeSignUp(req, res) {
+    try {
+        const authcookie = req.cookies?.employee_auth;
+        if(authcookie){
+            return res.json({message: "you're already loged in!"})
+        }
+        const {
+            name,
+            role,
+            department,
+            designation,
+            employeeCode
+        } = req.body;
+
+        const newEmployee = new employee({
+            name: name,
+            role: role,
+            department: department,
+            designation: designation,
+            employeeCode: employeeCode
+        })
+        
+
+        const jwtPayload = {
+            name: name,
+            role: role,
+            code: employeeCode
+        }
+        const encodedjwt = await encoded_jwt(jwtPayload)
+        res.cookie("employee_auth", encodedjwt, {
+            httpOnly: true,
+            secure: true,
+            sameSite: "none",
+            path: "/"
+        }).status(200).json({message:"cookie sent successfuly!"})
+        await newEmployee.save()
+        
+
+    } catch (err) {
+        console.log("signing in error: ", err)
+        res.status(500).json({message: "there is an error while signing up (Employee)", error: err})
+    }
+
+}
+
+export default employeeSignUp;
