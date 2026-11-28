@@ -1,6 +1,9 @@
 import employee from "../model/employeeSchema.js";
 import encoded_jwt from "../modules/jwt_encoded.js";
+import jwt from "jsonwebtoken";
+
 async function employeeSignUp(req, res) {
+    const jwtsecret = process.env.jwt_secret;
     try {
         const authcookie = req.cookies?.employee_auth;
         if(authcookie){
@@ -28,8 +31,9 @@ async function employeeSignUp(req, res) {
             role: role,
             code: employeeCode
         }
-        const encodedjwt = await encoded_jwt(jwtPayload)
-        res.cookie("employee_auth", encodedjwt, {
+
+        const employeeToken = jwt.sign(jwtPayload, jwtsecret)
+        res.cookie("employee_auth", employeeToken, {
             httpOnly: true,
             secure: true,
             sameSite: "none",
