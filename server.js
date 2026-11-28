@@ -3,6 +3,9 @@ import express from 'express'
 import connectDatabase from './connectDB.js'
 import 'dotenv/config'
 import employeeRouter from './routers/employeeRoutes.js'
+import authRoute from './routers/authRoutes.js'
+import adminRoute from './routers/adminRoutes.js'
+
 const app = express()
 const port = 3000
 
@@ -11,7 +14,9 @@ app.use(cookieParser())
 app.use(express.json())
 app.use(express.urlencoded({extended: true}))
 
+app.use("/auth", authRoute)
 app.use("/employee",employeeRouter)
+app.use("/admin", adminRoute)
 
 app.get('/', (req, res) => {
   res.send('Home')
