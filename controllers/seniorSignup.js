@@ -1,12 +1,22 @@
 import admindb from "../model/adminSchema.js";
 import encoded_jwt from "../modules/jwt_encoded.js";
+import jwt from "jsonwebtoken"
 
 async function seniorSignup(req, res) {
+    const jwtSecret = process.env.jwt_secret
     try {
         const { name, role, department, admin, signatureType, adminPass } = req.body;
         const protectionPass = process.env.admin_protection_pass;
+
         if (adminPass !== protectionPass) {
             return res.status(401).json({ message: "invalid credentials!" })
+        }
+
+        const userExist = await admindb.findOne({name: name, role: role, department: department})
+        console.log("exist: ", userExist)
+
+        if(userExist){
+            return res.status(409).json({message: "User already exist"})
         }
 
         const adminData = new admindb({
@@ -21,7 +31,9 @@ async function seniorSignup(req, res) {
             admin: admin,
             signature: signatureType
         }
-        const adminToken = encoded_jwt(adminPayload)
+        // const adminToken = encoded_jwt(adminPayload)
+        const adminToken = await jwt.sign(adminPayload, jwtSecret)
+        console.log("sign in token: ", adminToken)
 
         await res.cookie("admin_auth", adminToken, {
             httpOnly: true,
