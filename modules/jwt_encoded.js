@@ -4,6 +4,7 @@ async function encoded_jwt(data) {
         const jwtSecret = process.env.jwt_secret;
         if(data){
             const encoded = jwt.sign(data, jwtSecret)
+            console.log("encode: ", encoded)
             return encoded
         }
     } catch (err) {
