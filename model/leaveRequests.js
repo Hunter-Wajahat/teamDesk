@@ -14,8 +14,7 @@ const employeeLeavesSchema = new Schema({
         address: String,
         leaveReason: String,
         hodRemarks: Boolean,
-        hrRemarks: Boolean
-    
+        hrRemarks: Boolean   
 })
 
 const EmployeeLeave = mongoose.model("employeeLeave", employeeLeavesSchema)
