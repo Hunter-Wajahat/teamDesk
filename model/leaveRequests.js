@@ -6,6 +6,7 @@ const employeeLeavesSchema = new Schema({
     employeeID: String,
     leaveType: String,
     designation: String,
+    department: String,
     leaveDate: {
         from: {type: Date},
         to: {type: Date},
