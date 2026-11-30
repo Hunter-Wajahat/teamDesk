@@ -7,7 +7,7 @@ async function employeeMiddleware(req, res, next) {
         return res.status(401).json({message: "No token provided!"})
     }
 
-    const decodedToken = decodeJwt(employee_auth)
+    const decodedToken = await decodeJwt(employee_auth)
     console.log("employee decoded: ",decodedToken)
 
     if(!decodedToken){
