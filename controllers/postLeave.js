@@ -2,7 +2,7 @@ import EmployeeLeave from "../model/leaveRequests.js";
 
 async function postLeave(req, res) {
     try {
-    const {name, employeeID, leaveType, designation, leaveDate, address, leaveReason} = req.body;
+    const {name, employeeID, leaveType, designation, leaveDate, address, leaveReason, department} = req.body;
 
     const submission = new EmployeeLeave({
         name:name,
@@ -11,7 +11,8 @@ async function postLeave(req, res) {
         designation:designation,
         leaveDate:leaveDate,
         address:address,
-        leaveReason: leaveReason
+        leaveReason: leaveReason,
+        department: department
     })
 
     await submission.save()
