@@ -45,7 +45,7 @@ async function seniorSignup(req, res) {
 
     } catch (err) {
         console.log("admin error: ", err)
-        res.status(500).json({ message: "there is an error while signing up! (admin)", error: err })
+        res.status(500).json({ message: "there is an error while signing up! (admin)" })
     }
 }
 
