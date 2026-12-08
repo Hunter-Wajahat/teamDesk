@@ -14,8 +14,11 @@ const employeeLeavesSchema = new Schema({
         },
         address: String,
         leaveReason: String,
-        hodRemarks: {type: Boolean, default: false},
-        hrRemarks: {type: Boolean, default: false}   
+        hodApproved: {type: Boolean, default: false},
+        hodRemarks: String,
+        hrApproved: {type: Boolean, default: false} ,
+        hrRmarks: String,
+        leaveClosed: {type: Boolean, default: false}
 })
 
 const EmployeeLeave = mongoose.model("employeeLeave", employeeLeavesSchema)
