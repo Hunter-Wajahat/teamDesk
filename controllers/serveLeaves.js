@@ -6,6 +6,7 @@ async function serveLeaveRequests(req, res) {
         const { admin_auth } = req.cookies;
 
         const decoded = await decodeJwt(admin_auth)
+        console.log(decoded)
         if (decoded.signatureType == "HR") {
             const leavesForHR = EmployeeLeave.find({ hodApproved: true })
 
