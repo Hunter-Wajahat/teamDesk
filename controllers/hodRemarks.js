@@ -1,8 +1,8 @@
-import EmployeeLeave from "../model/leaveRequests";
+import EmployeeLeave from "../model/leaveRequests.js";
 
 async function hodRemarks(req, res) {
     try {
-        const {approved, hodremarks, requestID} = req.body;
+        const {approved, remarks, requestID} = req.body;
 
         if(!approved){
             return res.json({message: "Not approved!"})
@@ -10,7 +10,7 @@ async function hodRemarks(req, res) {
 
         const updateLeaveRemarks = await EmployeeLeave.updateOne(
             {_id: requestID},
-            {$set: {hodApproved: approved, hodRemarks: hodremarks}}
+            {$set: {hodApproved: approved, hodRemarks: remarks}}
         )
         if(updateLeaveRemarks){
             res.json({requestApproved:true})
