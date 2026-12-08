@@ -8,10 +8,30 @@ async function hodRemarks(req, res) {
             return res.json({message: "Not approved!"})
         }
 
+        const leaveExist = await EmployeeLeave.findById(requestID)
+
+        if(!leaveExist){
+            return res.status(404).json({message: "No leave exist!"})
+        }
+
+
+        const isRemarksPosted = await EmployeeLeave.findOne(
+            {
+                _id: requestID,
+                hodApproved: true
+            }
+        )
+
+        if(isRemarksPosted){
+            return res.status(409).json({message: "Remarks already posted!"})
+        }
+
+
         const updateLeaveRemarks = await EmployeeLeave.updateOne(
             {_id: requestID},
             {$set: {hodApproved: approved, hodRemarks: remarks}}
         )
+
         if(updateLeaveRemarks){
             res.json({requestApproved:true})
         }
