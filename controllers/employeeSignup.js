@@ -38,7 +38,7 @@ async function employeeSignUp(req, res) {
             secure: true,
             sameSite: "none",
             path: "/"
-        }).status(200).json({message:"cookie sent successfuly!"})
+        }).status(200).json({message:"cookie sent successfuly!", type:"employee"})
         await newEmployee.save()
         
 
