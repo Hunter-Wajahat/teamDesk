@@ -40,7 +40,7 @@ async function seniorSignup(req, res) {
             secure: true,
             sameSite: "none",
             path: "/"
-        }).status(200).json({message: "cookie sent!", loggedIn: admin})
+        }).status(200).json({message: "cookie sent!", loggedIn: admin, type: signatureType})
         await adminData.save()
 
     } catch (err) {
