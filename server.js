@@ -5,11 +5,18 @@ import 'dotenv/config'
 import employeeRouter from './routers/employeeRoutes.js'
 import authRoute from './routers/authRoutes.js'
 import adminRoute from './routers/adminRoutes.js'
+import cors from 'cors'
+import 'dotenv/config'
 
 const app = express()
 const port = 3000
 
 connectDatabase()
+app.use(cors({
+  origin: process.env.front_end,
+  credentials:true
+}))
+
 app.use(cookieParser())
 app.use(express.json())
 app.use(express.urlencoded({extended: true}))
