@@ -29,7 +29,8 @@ async function employeeSignUp(req, res) {
         const jwtPayload = {
             name: name,
             role: role,
-            code: employeeCode
+            code: employeeCode,
+            id: newEmployee._id.toString()
         }
 
         const employeeToken = jwt.sign(jwtPayload, jwtsecret)
