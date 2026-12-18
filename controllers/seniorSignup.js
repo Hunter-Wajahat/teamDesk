@@ -9,7 +9,7 @@ async function seniorSignup(req, res) {
         const protectionPass = process.env.admin_protection_pass;
 
         if (adminPass !== protectionPass) {
-            return res.status(401).json({ message: "invalid credentials!" })
+            return res.status(401).json({ message: "invalid credentials! username or password" })
         }
 
         const userExist = await admindb.findOne({name: name, role: role, department: department})
