@@ -1,13 +1,19 @@
 import EmployeeLeave from "../model/leaveRequests.js";
 import employee from "../model/employeeSchema.js";
+import decodeJwt from "../modules/jwt_decode.js";
 
 async function postLeave(req, res) {
     try {
-    const {name, employeeID, leaveType, designation, leaveDate, address, leaveReason, department} = req.body;
+    const {name, leaveType, designation, leaveDate,leaveEndDate, address, leaveReason, department} = req.body;
+    const {employee_auth} = req.cookies
+    const cookiePayload = await decodeJwt(employee_auth)
+    if(!cookiePayload){
+        return res.status(404).json({message: "token not found!"})
+    }
+    console.log("employee id: ", cookiePayload)
 
-    console.log("employee id: ", employeeID)
 
-    const employeedata = await employee.findById(employeeID)
+    const employeedata = await employee.findById(cookiePayload.id)
     .select("leaveBalence")
     .lean()
         console.log("employee balence: ", employeedata)
@@ -16,18 +22,20 @@ async function postLeave(req, res) {
         return res.status(403).json({message:"Application rejected due to insufficient leave balence!"})
     }
 
-    const isApplied = EmployeeLeave.find({employeeID: employeeID, leaveClosed: false})
+    const isApplied = EmployeeLeave.find({employeeID: cookiePayload.id, leaveClosed: false})
 
     if(isApplied){
         return res.status(409).json({message: "There is already an applied leave of you!"})
     }
 
+
     const submission = new EmployeeLeave({
         name:name,
-        employeeID:employeeID,
+        employeeID:cookiePayload.id,
         leaveType: leaveType,
         designation:designation,
-        leaveDate:leaveDate,
+        leaveStartDate:leaveDate,
+        leaveEndDate: leaveEndDate,
         address:address,
         leaveReason: leaveReason,
         department: department
