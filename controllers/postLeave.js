@@ -22,8 +22,8 @@ async function postLeave(req, res) {
         return res.status(403).json({message:"Application rejected due to insufficient leave balence!"})
     }
 
-    const isApplied = EmployeeLeave.find({employeeID: cookiePayload.id, leaveClosed: false})
-
+    const isApplied = await EmployeeLeave.findOne({employeeID: cookiePayload.id, leaveClosed: false})
+    console.log("is applied: ", isApplied)
     if(isApplied){
         return res.status(409).json({message: "There is already an applied leave of you!"})
     }
@@ -43,7 +43,9 @@ async function postLeave(req, res) {
 
     await submission.save()
 
-    res.status(200).json({message: "Leave request forwarded successfully!"})
+    
+    res.status(200).json({message: "Leave request forwarded successfully!", lastDate: leaveEndDate })
+
     } catch (err) {
         console.log("error while submiting leave: ", err)
         res.json({message: "There is an error while submiting leave request"})
