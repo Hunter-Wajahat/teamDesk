@@ -1,6 +1,7 @@
 import EmployeeLeave from "../model/leaveRequests.js";
 import employee from "../model/employeeSchema.js";
 import decodeJwt from "../modules/jwt_decode.js";
+import calculateDays from "../modules/dateCount.js";
 
 async function postLeave(req, res) {
     try {
@@ -28,14 +29,19 @@ async function postLeave(req, res) {
         return res.status(409).json({message: "There is already an applied leave of you!"})
     }
 
+    const daysQty = await calculateDays(leaveDate, leaveEndDate)
+    console.log(daysQty)
 
     const submission = new EmployeeLeave({
         name:name,
         employeeID:cookiePayload.id,
         leaveType: leaveType,
         designation:designation,
-        leaveStartDate:leaveDate,
-        leaveEndDate: leaveEndDate,
+        leaveDate: {
+        from: leaveDate,
+        to: leaveEndDate,
+        totalDays: daysQty
+        },
         address:address,
         leaveReason: leaveReason,
         department: department
