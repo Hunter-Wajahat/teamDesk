@@ -3,6 +3,7 @@ import hodRemarks from "./hodRemarks.js";
 import hrRemarks from "./hrRemarks.js";
 
 async function hrHodRemarks(req, res) {
+    
     const {admin_auth} = req.cookies;
     
     if(!admin_auth){
