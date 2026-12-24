@@ -26,6 +26,14 @@ async function hodRemarks(req, res) {
             return res.status(409).json({message: "Remarks already posted!"})
         }
 
+        if(approved == false){
+            await EmployeeLeave.updateOne(
+                {_id: requestID},
+                {$set: {hodApproved: approved, hodRemarks: remarks }}
+            )
+
+            return res.json({message: "Request declined!", requestApproved: false})
+        }
 
         const updateLeaveRemarks = await EmployeeLeave.updateOne(
             {_id: requestID},
