@@ -4,9 +4,9 @@ async function hrRemarks(req, res) {
     try {
         const { approved, remarks, requestID } = req.body;
 
-        if (!approved) {
-            return res.json({ message: "HR not approved!" })
-        }
+        // if (!approved) {
+        //     return res.json({ message: "HR not approved!" })
+        // }
 
         const leaveExist = await EmployeeLeave.findById(requestID)
 
@@ -17,13 +17,23 @@ async function hrRemarks(req, res) {
         const isRemarksPosted = await EmployeeLeave.findOne(
             {
                 _id: requestID,
-                hrApproved: true
+                hrRemarks: true
             }
         )
 
         if (isRemarksPosted) {
             return res.status(409).json({ message: "Remarks already posted!" })
         }
+
+        if (approved === false) {
+            await EmployeeLeave.updateOne(
+                { _id: requestID },
+                { $set: { hrApproved: approved, hrRemarks: remarks, leaveClosed: true, declined:true } }
+            )
+
+            return res.status(403).json({ message: "Employee Request Declined!" })
+        }
+
 
         const updateWithHRremarks = await EmployeeLeave.updateOne(
             { _id: requestID },
