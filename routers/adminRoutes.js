@@ -1,6 +1,7 @@
 import { Router } from "express";
 import adminMiddleware from "../middlewares/adminMiddleware.js";
 import serveLeaveRequests from "../controllers/serveLeaves.js";
+import serveApprovedLeaves from "../controllers/approvedLeaves.js";
 import getSpecificLeaveRequest from "../controllers/specLeaveReq.js";
 import hrHodRemarks from "../controllers/hrOrHodRemarks.js";
 
@@ -14,6 +15,7 @@ adminRoute.get("/read", (req, res)=>{
 })
 
 adminRoute.get('/leave_requests', serveLeaveRequests)
+adminRoute.get('/approved_leaves', serveApprovedLeaves)
 adminRoute.get('/leave_request/:id', getSpecificLeaveRequest)
 
 //POST Requests
