@@ -8,7 +8,7 @@ const employeeRouter = Router()
 employeeRouter.use(employeeMiddleware)
 
 employeeRouter.post('/submit_leave', postLeave)
-employeeRouter.get('/leave-status', leaveStatus)
+employeeRouter.get('/leave_status', leaveStatus)
 employeeRouter.get('/read', (req, res)=>{
     res.send("Employee route!")
 })
