@@ -12,7 +12,7 @@ async function leaveStatus(req, res) {
 
         const leaveStatus = await EmployeeLeave.find({
             employeeID: employeePayload.id,
-            leaveClosed: true
+            leaveClosed: false
         }).select("name employeeID leaveType designation department leaveDate leaveReason hodApproved hodRemarks hrApproved hrRmarks leaveClosed");
 
         if (leaveStatus.length === 0) {
