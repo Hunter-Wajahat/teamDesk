@@ -7,15 +7,17 @@ async function serveLeaveRequests(req, res) {
 
         const decoded = await decodeJwt(admin_auth)
         console.log(decoded)
-        if (decoded.signatureType == "HR") {
-            const leavesForHR = EmployeeLeave.find({ hodApproved: true, leaveClosed: false })
+        if (decoded.signature == "HR") {
+            const leavesData = await EmployeeLeave.find({ hodApproved: true, leaveClosed: false })
+            console.log("for HR ")
 
-            return res.json({ leavesForHR })
+            return res.json({ leavesData })
         }
 
         else {
 
             const leavesData = await EmployeeLeave.find({hrApproved: false, hodApproved: false, leaveClosed:false})
+            console.log("for HOD")
 
             if (!leavesData) {
                 return res.status(404).json({ message: "Cannot retrieve data!" })
