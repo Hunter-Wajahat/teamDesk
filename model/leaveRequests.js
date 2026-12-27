@@ -17,7 +17,7 @@ const employeeLeavesSchema = new Schema({
         hodApproved: {type: Boolean, default: false},
         hodRemarks: String,
         hrApproved: {type: Boolean, default: false} ,
-        hrRmarks: String,
+        hrRemarks: String,
         leaveClosed: {type: Boolean, default: false},
         declined: {type: Boolean, default: false}
 })
