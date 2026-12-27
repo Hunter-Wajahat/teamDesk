@@ -41,8 +41,8 @@ async function serveApprovedLeaves(req, res) {
         }
 
         const filter = signature === "HR"
-            ? { leaveClosed: true }
-            : { hodApproved: true };
+            ? { leaveClosed: true, declined: false }
+            : { hodApproved: true, declined: false };
         const leavesData = await EmployeeLeave.find(filter);
 
         return res.status(200).json({ leavesData });
