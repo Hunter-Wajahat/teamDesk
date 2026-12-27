@@ -16,7 +16,7 @@ async function leaveStatus(req, res) {
         }).select("name employeeID leaveType designation department leaveDate leaveReason hodApproved hodRemarks hrApproved hrRmarks leaveClosed");
 
         if (leaveStatus.length === 0) {
-            return res.status(404).json({ message: "No closed leave requests found!", leave_status: false });
+            return res.json({ message: "No closed leave requests found!", leave_status: false });
         }
 
         return res.status(200).json({ leaveStatus });
