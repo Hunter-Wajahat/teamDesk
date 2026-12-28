@@ -1,4 +1,5 @@
 import EmployeeLeave from "../model/leaveRequests.js";
+import employee from "../model/employeeSchema.js";
 
 async function hrRemarks(req, res) {
     try {
@@ -31,18 +32,28 @@ async function hrRemarks(req, res) {
                 { $set: { hrApproved: approved, hrRemarks: remarks, leaveClosed: true, declined:true } }
             )
 
-            return res.status(403).json({ message: "Employee Request Declined!" })
+            return res.json({ message: "Employee Request Declined!" })
         }
 
 
         const updateWithHRremarks = await EmployeeLeave.updateOne(
             { _id: requestID },
-            { $set: { hrApproved: approved, hrRmarks: remarks, leaveClosed: approved } }
+            { $set: { hrApproved: approved, hrRemarks: remarks, leaveClosed: approved } }
         )
-        if (!updateWithHRremarks) {
-            res.json({ message: "Can't update by HR!" })
+
+        if (!updateWithHRremarks.modifiedCount) {
+            return res.status(400).json({ message: "Can't update by HR!" })
         }
-        res.status(200).json({ message: "Remarks posted successfuly!" })
+
+        const employeeUpdate = await employee.updateOne(
+            { _id: leaveExist.employeeID },
+            { $inc: { leaveBalence: -1 } }
+        )
+
+        if (!employeeUpdate.modifiedCount) {
+            return res.status(400).json({ message: "Leave approved, but employee balance could not be updated!" })
+        }
+        res.status(200).json({ message: "Remarks posted successfully!" })
 
     } catch (err) {
         console.log("Error while approving by HR: ", err)
