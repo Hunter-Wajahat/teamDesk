@@ -5,6 +5,7 @@ import serveApprovedLeaves from "../controllers/approvedLeaves.js";
 import serveDeclinedRequests from "../controllers/serveDeclinedRequests.js";
 import getSpecificLeaveRequest from "../controllers/specLeaveReq.js";
 import hrHodRemarks from "../controllers/hrOrHodRemarks.js";
+import { adminEmployeeLeaveHistory } from "../controllers/employeeLeaveHistory.js";
 
 
 const adminRoute = Router()
@@ -18,6 +19,7 @@ adminRoute.get("/read", (req, res)=>{
 adminRoute.get('/leave_requests', serveLeaveRequests)
 adminRoute.get('/approved_leaves', serveApprovedLeaves)
 adminRoute.get('/declined_leaves', serveDeclinedRequests)
+adminRoute.post('/leave_history', adminEmployeeLeaveHistory)
 adminRoute.get('/leave_request/:id', getSpecificLeaveRequest)
 
 //POST Requests
