@@ -8,7 +8,7 @@ const employeeSchema = new Schema({
     designation: String,
     leaveBalence: {
         type: Number,
-        default: 60
+        default: 12
     },
     leaveCatagory: {
         paidLeaves: Number,
