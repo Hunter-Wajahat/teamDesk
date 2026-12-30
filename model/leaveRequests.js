@@ -20,7 +20,7 @@ const employeeLeavesSchema = new Schema({
         hrRemarks: String,
         leaveClosed: {type: Boolean, default: false},
         declined: {type: Boolean, default: false}
-})
+}, {timestamps:true})
 
 const EmployeeLeave = mongoose.model("employeeLeave", employeeLeavesSchema)
 
