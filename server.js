@@ -7,6 +7,7 @@ import authRoute from './routers/authRoutes.js'
 import adminRoute from './routers/adminRoutes.js'
 import cors from 'cors'
 import 'dotenv/config'
+import resetLeaveBalence from './modules/resetBalence.js'
 
 const app = express()
 const port = 3000
@@ -25,6 +26,7 @@ app.use("/auth", authRoute)
 app.use("/employee",employeeRouter)
 app.use("/admin", adminRoute)
 
+resetLeaveBalence()
 app.get('/', (req, res) => {
   res.send('Home')
 })
