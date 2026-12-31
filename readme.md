@@ -25,6 +25,7 @@ Server runs on port `3000`.
 | `GET` | `/` | Public | Home |
 | `POST` | `/auth/employee/sign_in` | Public | [employeeSignup.js](./controllers/employeeSignup.js) |
 | `POST` | `/auth/admin/sign_in` | Public | [seniorSignup.js](./controllers/seniorSignup.js) |
+| `POST` | `/auth/admin/login` | Public | [adminLogin.js](./controllers/adminLogin.js) |
 | `GET` | `/employee/read` | Employee cookie | [employeeRoutes.js](./routers/employeeRoutes.js) |
 | `POST` | `/employee/submit_leave` | Employee cookie | [postLeave.js](./controllers/postLeave.js) |
 | `GET` | `/admin/read` | Admin cookie | [adminRoutes.js](./routers/adminRoutes.js) |
